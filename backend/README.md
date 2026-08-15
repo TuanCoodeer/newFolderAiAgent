@@ -1,341 +1,188 @@
-# Quiz System Backend
+# ⚡ EURUS QUIZ & ASSESSMENT PLATFORM — BACKEND ENGINE
 
-Online Quiz & Assessment Platform built with Node.js, Express, TypeScript, and PostgreSQL.
+> **Production Backend Engine for Online Assessments, Auto-Grading, Question Banks, and Security Governance.**  
+> Built with **Node.js, Express, TypeScript, PostgreSQL (Sequelize ORM), and AES-256-GCM Cryptography**.
 
-## Overview
+---
 
-A comprehensive backend API for managing quizzes, student submissions, and admin operations with features including:
+## 🏛️ System Architecture Overview
 
-- **User Management**: Registration, login, role-based access control (student, teacher, admin)
-- **Quiz Management**: Create, publish, and manage quizzes with questions and options
-- **Question Bank**: Upload questions from TXT files, manage categories and difficulty levels
-- **Quiz Submission**: Student quiz taking with server-side deadline enforcement
-- **Auto-Grading**: Automatic grading of student submissions
-- **Audit Logging**: Track all admin actions for compliance
-- **Security**: JWT authentication, encryption at rest for sensitive data, rate limiting
+The Eurus Quiz Backend provides high-concurrency, tamper-resistant assessment infrastructure featuring:
 
-## Prerequisites
+- **Strict Cryptographic Boundaries:** AES-256-GCM symmetric encryption for student answers stored at rest in `student_answers`.
+- **Authoritative Server-Side Deadlines:** Hard expiration verification (`409 SUBMISSION_EXPIRED`) eliminating client-side clock tampering.
+- **Inter-Student Access Isolation:** Strict ownership guards (`403 FORBIDDEN`) preventing cross-student data snooping or GDPR export hijacking.
+- **Strict Spec §3 TXT Question Parser:** Fast batch import with duplicate resolution policies (`skip`, `replace`, `allow`), XSS sanitization, and encoding validation.
+- **GDPR Article 20 Compliance:** One-click automated data portability exporter packaging user profiles and decrypted submission histories.
+- **Immutable Audit Trail:** Automated security logging for administrative actions, student provisioning, soft/hard account purges, and score adjustments.
 
-- **Node.js**: 18.0.0 or higher
-- **npm**: 9.0.0 or higher
-- **PostgreSQL**: 14 or higher
-- **TypeScript**: 5.3.3 or higher
+---
 
-## Quick Start
+## 📋 Prerequisites
 
-### 1. Install Dependencies
+- **Node.js:** `v18.0.0` or higher
+- **npm:** `v9.0.0` or higher
+- **PostgreSQL:** `v14.0` or higher
+- **TypeScript:** `v5.3` or higher
 
+---
+
+## 🚀 Quick Start & Installation
+
+### 1. Clone & Install Dependencies
 ```bash
 cd backend
 npm install
 ```
 
 ### 2. Environment Configuration
-
-Copy the example environment file and update with your values:
-
+Copy `.env.example` to `.env` and configure your database and security credentials:
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` with your configuration:
+Ensure `ENCRYPTION_KEY` is a secure 32-character string and `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` are properly set.
 
-```env
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=quiz_system_db
-DB_USER=postgres
-DB_PASSWORD=your_password
+### 3. Database Initialization & Migrations
+Create the PostgreSQL database and execute Sequelize schema migrations:
+```bash
+# Run database migrations
+npm run db:migrate
 
-# JWT
-JWT_ACCESS_SECRET=your_access_secret_change_in_production
-JWT_REFRESH_SECRET=your_refresh_secret_change_in_production
-
-# Encryption
-ENCRYPTION_KEY=your_32_character_encryption_key_here_
-
-# Email (optional)
-SMTP_HOST=smtp.gmail.com
-SMTP_USER=your_email@gmail.com
-SMTP_PASSWORD=your_app_password
-
-# Other
-NODE_ENV=development
-PORT=3000
-```
-
-### 3. Database Setup
-
-PostgreSQL must be running. Create the database:
-
-```sql
-CREATE DATABASE quiz_system_db;
+# Populate demo seed data (Admin, Teacher, Student accounts + sample questions & quiz)
+npm run db:seed
 ```
 
 ### 4. Run Development Server
-
 ```bash
 npm run dev
 ```
+The server will boot on `http://localhost:3000`.
 
-The server will start on `http://localhost:3000`
-
-Check health endpoint:
-
+Check health status:
 ```bash
 curl http://localhost:3000/api/v1/health
 ```
 
-## Project Structure
+---
 
+## 🧪 Testing & Quality Assurance
+
+The test suite includes **18 test suites and 143 test cases** with complete unit, integration, and security test coverage:
+
+```bash
+# Run all 18 test suites (Unit, Integration, and Security)
+npm test
+
+# Run End-to-End Integration Flow tests only (<3s)
+npm run test:integration
+
+# Run Adversarial Security tests only (<3s)
+npm run test:security
+
+# TypeScript Typecheck
+npm run typecheck
+
+# Code Quality Linting
+npm run lint
 ```
+
+---
+
+## 📂 Project Topology
+
+```text
 backend/
 ├── src/
-│   ├── config/           # Configuration files (DB, logger, encryption, JWT)
-│   ├── middleware/       # Express middleware (error handling, auth, etc.)
-│   ├── models/           # Sequelize database models
-│   ├── routes/           # API route definitions
-│   ├── controllers/      # Request handlers and business logic
-│   ├── services/         # Business logic and external service integration
-│   ├── utils/            # Utility functions and helpers
+│   ├── config/              # Database (Sequelize), JWT, Logger, Encryption (AES-256)
+│   ├── controllers/         # Express request handlers (Auth, Question, Quiz, Submission, Student, Admin)
 │   ├── database/
-│   │   ├── migrations/   # Database schema migrations
-│   │   └── seeders/      # Database seed data
-│   └── index.ts          # Express app entry point
+│   │   ├── migrations/      # 9 Schema migrations (users, questions, quizzes, submissions, etc.)
+│   │   └── seeders/         # Demo users and seed assessment question banks
+│   ├── middleware/          # JWT Auth, RBAC requireRole, RateLimiters, CSRF, AuditLogger, ErrorHandler
+│   ├── models/              # Sequelize model classes with composite & unique indexes
+│   ├── routes/              # Express route routers mounted under /api/v1/*
+│   ├── services/            # Core business domain logic (Grading, Auth, Submission, Student, Admin)
+│   ├── utils/               # TXT Parser (Spec §3 format), XSS sanitizers
+│   └── index.ts             # Express application assembly & security headers (Helmet CSP, CORS)
 ├── tests/
-│   ├── unit/             # Unit tests
-│   ├── integration/      # Integration tests
-│   └── security/         # Security tests
-├── package.json          # Dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-├── jest.config.js        # Test runner configuration
-├── .eslintrc.json        # Code linting rules
-├── .env.example          # Environment variables template
-└── README.md             # This file
+│   ├── unit/                # 12 unit test suites covering models, services, controllers, migrations
+│   ├── integration/         # Auth lifecycle & Quiz lifecycle end-to-end integration flows
+│   └── security/            # Time bypass, inter-student isolation, injection/XSS, and rate limiting
+├── .env.example             # Documented environment variables blueprint
+└── package.json             # NPM dependencies, scripts, and runtime engines
 ```
 
-## Available Scripts
+---
 
-```bash
-# Development
-npm run dev              # Start dev server with hot reload (ts-node-dev)
+## 🔒 Security Architecture & Guardrails
 
-# Production
-npm run build            # Compile TypeScript to JavaScript
-npm start                # Run compiled JavaScript
+| Guardrail | Implementation | Enforcement Status |
+| :--- | :--- | :--- |
+| **Password Security** | bcrypt (10 rounds), 8+ chars, uppercase, lowercase, special char | **ACTIVE** ✅ |
+| **Data at Rest** | AES-256-GCM symmetric encryption for all `StudentAnswer` rows | **ACTIVE** ✅ |
+| **Server-Side Deadline** | Calculated server expiration check + 5s grace window (`409 SUBMISSION_EXPIRED`) | **ACTIVE** ✅ |
+| **Replay Defense** | Interception of duplicate submits on completed sessions (`409 ALREADY_SUBMITTED`) | **ACTIVE** ✅ |
+| **Inter-Student Privacy** | Strict ownership checking on student ledger endpoints (`403 FORBIDDEN`) | **ACTIVE** ✅ |
+| **Rate Limiting** | Route-specific limiters (`loginLimiter`, `submitLimiter`, `importLimiter`, etc.) | **ACTIVE** ✅ |
+| **Injection / XSS** | Parameterized ORM queries + tag/event handler sanitization | **ACTIVE** ✅ |
+| **Audit Trail** | Immutable security logging for provisioning, deletions, and grade changes | **ACTIVE** ✅ |
 
-# Testing
-npm test                 # Run all tests with coverage report
-npm run test:integration # Run integration tests only
-npm run test:security    # Run security tests only
+---
 
-# Code Quality
-npm run lint             # Check code with ESLint
-npm run lint:fix         # Auto-fix ESLint violations
-npm run typecheck        # TypeScript type checking
+## 📄 Question Bank Import Format (SPEC §3)
 
-# Database
-npm run db:migrate       # Run pending database migrations
-npm run db:migrate:undo  # Undo all migrations
-npm run db:seed          # Run database seeders
+Upload questions in the following strict block format:
+
+```text
+[Question]
+text: What is the output of typeof null in JavaScript?
+type: multiple_choice
+category: JavaScript
+difficulty: medium
+[Option]
+text: "object"
+correct: true
+[Option]
+text: "null"
+correct: false
+[Option]
+text: "undefined"
+correct: false
+[Option]
+text: "boolean"
+correct: false
+[Explanation]
+text: In JavaScript, typeof null returns "object" due to historical implementation.
+
+[Question]
+text: PostgreSQL supports JSONB binary JSON storage.
+type: true_false
+category: Database
+difficulty: easy
+[Option]
+text: True
+correct: true
+[Option]
+text: False
+correct: false
+[Explanation]
+text: JSONB is stored in a decomposed binary format in PostgreSQL.
 ```
 
-## Database Schema
+---
 
-### Core Tables
+## 🚀 Production Deployment Checklist
 
-- **users**: User accounts with authentication
-- **questions**: Question bank with metadata
-- **question_options**: Multiple choice options for questions
-- **quizzes**: Quiz definitions and settings
-- **quiz_questions**: Join table mapping questions to quizzes
-- **quiz_sessions**: User quiz sessions with deadline tracking
-- **quiz_submissions**: Student submissions and scores
-- **student_answers**: Individual student answers (encrypted)
-- **audit_logs**: Audit trail of admin actions
+1. [ ] Set `NODE_ENV=production`.
+2. [ ] Generate strong, random 64-character strings for `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`.
+3. [ ] Set `ENCRYPTION_KEY` to a unique 32-character AES secret key.
+4. [ ] Set `CORS_ORIGIN` to production frontend domain(s).
+5. [ ] Execute `npm run db:migrate` on production database cluster.
+6. [ ] Compile production artifacts: `npm run build`.
+7. [ ] Boot application with process supervisor (PM2 / Docker / Kubernetes): `npm start`.
 
-### Key Relationships
+---
 
-```
-User
-├── has many Quiz (created by)
-├── has many QuizSession (taken by student)
-└── has many AuditLog (actor)
-
-Question
-├── has many QuestionOption
-└── belongs to many Quiz (through QuizQuestion)
-
-Quiz
-└── belongs to many Question (through QuizQuestion)
-
-QuizSession
-└── has one QuizSubmission
-
-QuizSubmission
-└── has many StudentAnswer
-```
-
-## Security Features
-
-- **JWT Authentication**: Access tokens (1h) and refresh tokens (30d)
-- **Password Hashing**: bcryptjs with cost factor 12+
-- **Data Encryption**: AES-256-GCM encryption for student answers
-- **Rate Limiting**: 10 failed logins per username in 15 minutes → account lockout
-- **Input Validation**: Strict validation for all user inputs
-- **Audit Logging**: All admin actions logged for compliance
-- **CORS**: Explicitly configured origin whitelist
-- **Security Headers**: Helmet.js for HTTP security headers
-
-## API Endpoints (Phases 2b-2c)
-
-### Authentication (Phase 2b)
-
-- `POST /api/v1/auth/register` - Register new user
-- `POST /api/v1/auth/login` - User login
-- `POST /api/v1/auth/refresh` - Refresh access token
-- `POST /api/v1/auth/password-reset` - Request password reset
-- `POST /api/v1/auth/password-reset/confirm` - Confirm password reset
-- `POST /api/v1/auth/verify-email` - Verify email address
-
-### Questions (Phase 2b)
-
-- `POST /api/v1/questions` - Create question
-- `GET /api/v1/questions` - List questions (paginated)
-- `GET /api/v1/questions/:id` - Get question details
-- `PUT /api/v1/questions/:id` - Update question
-- `DELETE /api/v1/questions/:id` - Delete question
-- `POST /api/v1/questions/import` - Import questions from TXT file
-
-### Quizzes (Phase 2b)
-
-- `POST /api/v1/quizzes` - Create quiz
-- `GET /api/v1/quizzes` - List quizzes
-- `GET /api/v1/quizzes/:id` - Get quiz details
-- `PUT /api/v1/quizzes/:id` - Update quiz
-- `DELETE /api/v1/quizzes/:id` - Delete quiz
-- `POST /api/v1/quizzes/:id/publish` - Publish quiz
-
-### Quiz Submissions (Phase 2b)
-
-- `POST /api/v1/quizzes/:id/start` - Start a quiz session
-- `POST /api/v1/quizzes/:id/submit` - Submit quiz answers
-- `GET /api/v1/submissions` - Get user's submissions (paginated)
-- `GET /api/v1/submissions/:id` - Get submission details
-- `GET /api/v1/submissions/:id/answers` - Get submitted answers
-
-### Admin (Phase 2c)
-
-- `GET /api/v1/admin/users` - List all users
-- `PUT /api/v1/admin/users/:id/role` - Update user role
-- `DELETE /api/v1/admin/users/:id` - Delete user account
-- `PUT /api/v1/admin/submissions/:id/score` - Manually adjust score
-- `GET /api/v1/admin/audit-logs` - View audit logs
-
-## Error Handling
-
-All API responses follow a consistent error format:
-
-```json
-{
-  "error_code": "INVALID_INPUT",
-  "message": "Description of the error"
-}
-```
-
-Common error codes:
-
-- `INVALID_INPUT` - Validation error
-- `UNAUTHORIZED` - Missing or invalid authentication
-- `FORBIDDEN` - User lacks required permission
-- `NOT_FOUND` - Resource not found
-- `CONFLICT` - Resource already exists
-- `SUBMISSION_EXPIRED` - Quiz submission deadline exceeded
-- `INTERNAL_ERROR` - Server error
-
-## Development Workflow
-
-### File Structure Conventions
-
-- Models: `src/models/<ModelName>.ts`
-- Controllers: `src/controllers/<featureName>Controller.ts`
-- Services: `src/services/<featureName>Service.ts`
-- Routes: `src/routes/<featureName>Routes.ts`
-- Middleware: `src/middleware/<middlewareName>.ts`
-
-### Testing
-
-Place tests in corresponding directories:
-
-```
-tests/
-├── unit/[feature]/ → Tests for single functions
-├── integration/[feature]/ → Tests for API endpoints
-└── security/[feature]/ → Tests for security concerns
-```
-
-Run tests before commits:
-
-```bash
-npm test
-```
-
-Target 80%+ code coverage.
-
-## Contributing
-
-1. Create a feature branch: `git checkout -b feature/your-feature`
-2. Make changes and ensure tests pass: `npm test`
-3. Commit with descriptive message: `git commit -m "feat: your feature"`
-4. Push to branch: `git push origin feature/your-feature`
-5. Open pull request
-
-## Deployment
-
-### Production Build
-
-```bash
-npm run build
-npm start
-```
-
-### Environment Variables
-
-Ensure all required variables are set in production `.env` file.
-
-### Database Migrations
-
-Run migrations before starting:
-
-```bash
-npm run db:migrate
-```
-
-## Troubleshooting
-
-### Database Connection Issues
-
-- Verify PostgreSQL is running
-- Check DB_HOST, DB_PORT, DB_USER, DB_PASSWORD in .env
-- Ensure database exists: `CREATE DATABASE quiz_system_db;`
-
-### Port Already in Use
-
-Change PORT in `.env` file or kill process using the port
-
-### Dependencies Installation Fails
-
-Delete `node_modules` and `package-lock.json`, then run:
-
-```bash
-npm install
-```
-
-## License
-
-MIT
-
-## Support
-
-For issues or questions, please contact the development team.
+## 📜 License
+MIT License. Developed for the Eurus Assessment Platform.
