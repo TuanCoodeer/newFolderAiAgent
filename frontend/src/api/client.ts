@@ -78,30 +78,59 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    let response = await fetch(url, {
-      ...options,
-      headers,
-    });
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        ...options,
+        headers,
+      });
+    } catch (networkErr: any) {
+      console.error('[API Network Error]:', networkErr);
+      throw {
+        status: 0,
+        code: 'NETWORK_ERROR',
+        message: 'Cannot connect to server. Please check your network connection or verify that the backend API is online.',
+      } as ApiError;
+    }
 
     // Auto-refresh token on 401 if refreshToken exists
     if (response.status === 401 && this.getRefreshToken()) {
       const newToken = await this.refreshAccessToken();
       if (newToken) {
         headers['Authorization'] = `Bearer ${newToken}`;
-        response = await fetch(url, {
-          ...options,
-          headers,
-        });
+        try {
+          response = await fetch(url, {
+            ...options,
+            headers,
+          });
+        } catch (retryErr: any) {
+          throw {
+            status: 0,
+            code: 'NETWORK_ERROR',
+            message: 'Connection failed during authentication refresh.',
+          } as ApiError;
+        }
       }
     }
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+      const fallbackMsg =
+        response.status === 429
+          ? 'Too many requests. Please slow down and try again shortly.'
+          : response.status === 409
+          ? 'An account with this email or username already exists.'
+          : response.status === 404
+          ? 'Requested resource not found.'
+          : response.status >= 500
+          ? 'Server encountered an internal error. Please try again.'
+          : 'Request failed. Please check your input.';
+
       const error: ApiError = {
         status: response.status,
-        code: data.code || 'REQUEST_FAILED',
-        message: data.message || 'An unexpected error occurred',
+        code: data.code || data.error_code || 'REQUEST_FAILED',
+        message: data.message || data.error || fallbackMsg,
         details: data.details,
       };
       throw error;

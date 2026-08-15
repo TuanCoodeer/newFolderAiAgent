@@ -42,10 +42,10 @@ export const loginLimiter = createRateLimiter({
   message: 'Account locked. Please try again in 15 minutes.',
 });
 
-// POST /auth/register: 5 requests per IP per hour
+// POST /auth/register: 30 requests per IP per hour (relaxed in development)
 export const registerLimiter = createRateLimiter({
   windowMs: 60 * 60 * 1000,
-  limit: 5,
+  limit: process.env.NODE_ENV === 'production' ? 30 : 100,
   message: 'Too many registration attempts. Please try again later.',
 });
 
