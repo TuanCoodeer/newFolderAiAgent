@@ -49,6 +49,7 @@ Project Root/
 - **Status:** Task 1 "Auth & Security Middleware" completed and committed.
 - **Delivered:** `auth.ts` (JWT verify + `req.user` attach + `requireRole`), `rateLimiter.ts` (login 10/15min, register 5/hr/IP, submit 10/min, import 1/min, history 100/min), `auditLogger.ts` (`writeAuditLog` + `audit` middleware factory), `csrf.ts` (header-vs-cookie check, bearer exemption). Tests in `src/middleware/__tests__/` (20 cases).
 - **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__` 20/20 PASS.
+- **/test re-run (2026-08-15 02:01Z):** `npx jest src/middleware/__tests__` → 4 suites / 20 tests PASS in 2.4s (CRASH-REPORT not triggered).
 - **Also fixed:** mojibake in `index.ts` startup log; `errorHandler.ts` gained `createAppError` helper; `Question.ts` named index; `.eslintrc.json` rule-name typo; ARCHITECTURE.md hydrated.
 - **Spec-Reflector sync:** SPEC-2.0 Task 1 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
 - **Next action:** Task 2: Migrations & Seeders (Phase 2a).
