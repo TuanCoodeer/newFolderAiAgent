@@ -2,6 +2,22 @@ import { Request, Response, NextFunction } from 'express';
 import { QuizService } from '../services/quiz.service';
 import { createAppError } from '../middleware/errorHandler';
 
+/** Map any frontend casing to the PostgreSQL enum values */
+const normalizeAccessLevel = (val?: string): 'PUBLIC' | 'CLASS_RESTRICTED' | 'PRIVATE' | undefined => {
+  if (!val) return undefined;
+  const map: Record<string, 'PUBLIC' | 'CLASS_RESTRICTED' | 'PRIVATE'> = {
+    public: 'PUBLIC',
+    PUBLIC: 'PUBLIC',
+    registered: 'CLASS_RESTRICTED',
+    class_restricted: 'CLASS_RESTRICTED',
+    CLASS_RESTRICTED: 'CLASS_RESTRICTED',
+    restricted: 'PRIVATE',
+    private: 'PRIVATE',
+    PRIVATE: 'PRIVATE',
+  };
+  return map[val] ?? 'PRIVATE';
+};
+
 export class QuizController {
   /**
    * POST /api/v1/quizzes
@@ -37,7 +53,7 @@ export class QuizController {
           description,
           timeLimitMinutes: timeLimitMinutes ?? time_limit_minutes,
           passingScore: passingScore ?? passing_score,
-          accessLevel: accessLevel ?? access_level,
+          accessLevel: normalizeAccessLevel(accessLevel ?? access_level),
           isPublished: isPublished ?? is_published,
           questionIds: questionIds ?? question_ids,
         },
@@ -164,7 +180,7 @@ export class QuizController {
           description,
           timeLimitMinutes: timeLimitMinutes ?? time_limit_minutes,
           passingScore: passingScore ?? passing_score,
-          accessLevel: accessLevel ?? access_level,
+          accessLevel: normalizeAccessLevel(accessLevel ?? access_level),
           isPublished: isPublished ?? is_published,
           questionIds: questionIds ?? question_ids,
         },

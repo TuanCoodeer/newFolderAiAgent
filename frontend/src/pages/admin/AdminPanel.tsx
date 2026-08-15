@@ -124,7 +124,7 @@ export const AdminPanel: React.FC = () => {
       setIsUploading(true);
       setError(null);
       const res = await api.post<{ importedCount: number; summary: string }>('/questions/import', {
-        rawText: importText,
+        content: importText,
         duplicateAction: duplicatePolicy,
       });
       setImportResult(`Successfully imported ${res.importedCount ?? 0} questions!`);

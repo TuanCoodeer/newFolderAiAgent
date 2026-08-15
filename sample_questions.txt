@@ -1,0 +1,123 @@
+# =========================================================
+# Sample Question Bank Import File (UTF-8)
+# Supports: multiple_choice, true_false, short_answer
+# =========================================================
+
+# ---------------------------------------------------------
+# 1. Multiple Choice Questions
+# ---------------------------------------------------------
+[Question]
+text: Which protocol is used for secure communication over the Internet?
+type: multiple_choice
+category: Networking
+difficulty: easy
+[Option]
+text: HTTPS
+correct: true
+[Option]
+text: HTTP
+correct: false
+[Option]
+text: FTP
+correct: false
+[Option]
+text: Telnet
+correct: false
+[Explanation]
+text: HTTPS (Hypertext Transfer Protocol Secure) encrypts communication using TLS/SSL.
+
+[Question]
+text: What is the time complexity of searching in a balanced Binary Search Tree (BST)?
+type: multiple_choice
+category: Computer Science
+difficulty: medium
+[Option]
+text: O(log n)
+correct: true
+[Option]
+text: O(n)
+correct: false
+[Option]
+text: O(1)
+correct: false
+[Option]
+text: O(n log n)
+correct: false
+[Explanation]
+text: Balanced binary search trees like AVL or Red-Black trees guarantee O(log n) lookup.
+
+[Question]
+text: Which SQL clause is used to filter aggregated data from a GROUP BY clause?
+type: multiple_choice
+category: Databases
+difficulty: medium
+[Option]
+text: HAVING
+correct: true
+[Option]
+text: WHERE
+correct: false
+[Option]
+text: ORDER BY
+correct: false
+[Option]
+text: FILTER
+correct: false
+[Explanation]
+text: WHERE filters individual rows before aggregation; HAVING filters groups after aggregation.
+
+# ---------------------------------------------------------
+# 2. True / False Questions
+# ---------------------------------------------------------
+[Question]
+text: In JavaScript, primitive types like strings and numbers are passed by value.
+type: true_false
+category: Programming
+difficulty: easy
+[Option]
+text: True
+correct: true
+[Option]
+text: False
+correct: false
+[Explanation]
+text: Primitives in JS are immutable and passed by value, whereas objects are passed by reference.
+
+[Question]
+text: Relational databases like PostgreSQL do not support ACID transactions.
+type: true_false
+category: Databases
+difficulty: easy
+[Option]
+text: True
+correct: false
+[Option]
+text: False
+correct: true
+[Explanation]
+text: PostgreSQL provides full ACID (Atomicity, Consistency, Isolation, Durability) guarantees.
+
+# ---------------------------------------------------------
+# 3. Short Answer Questions
+# ---------------------------------------------------------
+[Question]
+text: What is the acronym for the principle of making software components loosely coupled and reusable in OOP?
+type: short_answer
+category: Software Engineering
+difficulty: hard
+[Option]
+text: SOLID
+correct: true
+[Explanation]
+text: SOLID stands for Single responsibility, Open-closed, Liskov substitution, Interface segregation, and Dependency inversion.
+
+[Question]
+text: What standard HTTP status code signifies "Not Found"?
+type: short_answer
+category: Web Development
+difficulty: easy
+[Option]
+text: 404
+correct: true
+[Explanation]
+text: HTTP 404 indicates the origin server did not find a current representation for the target resource.

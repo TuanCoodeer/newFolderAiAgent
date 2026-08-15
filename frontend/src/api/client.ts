@@ -6,7 +6,7 @@ export interface ApiError {
 }
 
 class ApiClient {
-  private baseUrl = '/api/v1';
+  private baseUrl = (import.meta.env.VITE_API_URL as string) || '/api/v1';
 
   private getAccessToken(): string | null {
     return localStorage.getItem('access_token');

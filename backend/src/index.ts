@@ -45,7 +45,9 @@ app.use(
 
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: process.env.CORS_ORIGIN
+      ? process.env.CORS_ORIGIN.split(',')
+      : true,
     credentials: true,
   })
 );
@@ -109,7 +111,7 @@ export const startServer = async (): Promise<void> => {
       logger.info('Database models synchronized');
     }
 
-    if (process.env.NODE_ENV !== 'test') {
+    if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
       app.listen(PORT, () => {
         logger.info(
           `✅ Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`
@@ -118,13 +120,13 @@ export const startServer = async (): Promise<void> => {
     }
   } catch (error) {
     logger.error('Failed to start server:', error);
-    if (process.env.NODE_ENV !== 'test') {
+    if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
       process.exit(1);
     }
   }
 };
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   startServer();
 }
 

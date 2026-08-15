@@ -7,6 +7,7 @@ import {
   clearAttemptBackup,
   useAutoBackup,
 } from '../../lib/localBackup';
+import { syncSubmissionToSupabase } from '../../lib/supabase';
 import {
   Clock,
   AlertTriangle,
@@ -39,18 +40,65 @@ export const QuizRunnerPage: React.FC<QuizRunnerPageProps> = ({
 
   const timerRef = useRef<any>(null);
   const hasAutoSubmittedRef = useRef<boolean>(false);
+  const initializedRef = useRef<boolean>(false);
 
   // 1. Initialize Quiz Session
   useEffect(() => {
+    // Guard: prevent double-start in React 18 Strict Mode dev double-invocation
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
     const startSession = async () => {
       try {
         setIsLoading(true);
         setError(null);
-        const data = await api.post<{ success: boolean; session: QuizSession }>(
-          `/quizzes/${quizId}/start`
-        );
 
-        const sess = data.session;
+        // Backend spreads result flat: { success, session_id, quiz_id, timeLimitSeconds, questions, ... }
+        const data = await api.post<{
+          success: boolean;
+          session_id?: string;
+          sessionId?: string;
+          quiz_id?: string;
+          quizId?: string;
+          time_limit_seconds?: number;
+          timeLimitSeconds?: number;
+          started_at?: string;
+          startedAt?: string;
+          questions?: any[];
+          // fallback: nested session object
+          session?: QuizSession;
+        }>(`/quizzes/${quizId}/start`);
+
+        // Normalise: handle both flat and nested response shapes
+        const normalizeQuestion = (q: any): Question => ({
+          id: q.id,
+          // backend sends `text`, renderer reads `content`
+          content: q.content ?? q.text ?? '',
+          // backend sends `questionType` or `question_type`, renderer reads `type`
+          type: (q.type ?? q.questionType ?? q.question_type ?? 'multiple_choice') as Question['type'],
+          explanation: q.explanation,
+          options: (q.options ?? []).map((opt: any) => ({
+            id: opt.id,
+            // backend sends `text` or `option_text`, renderer reads `optionText`
+            optionText: opt.optionText ?? opt.text ?? opt.option_text ?? '',
+            orderIndex: opt.orderIndex ?? opt.option_order ?? opt.optionOrder ?? 0,
+          })),
+        });
+
+        const sess: QuizSession = data.session ?? {
+          id: (data.session_id ?? data.sessionId ?? '') as string,
+          quizId: (data.quiz_id ?? data.quizId ?? quizId) as string,
+          studentId: '',
+          startedAt: (data.started_at ?? data.startedAt ?? new Date().toISOString()) as string,
+          expiresAt: '',
+          timeLimitSeconds: (data.time_limit_seconds ?? data.timeLimitSeconds ?? 0) as number,
+          questions: (data.questions ?? []).map(normalizeQuestion),
+        };
+
+        if (!sess.id) {
+          throw new Error('Server did not return a valid session ID.');
+        }
+
         setSession(sess);
 
         // Check if there's a cached local backup
@@ -132,7 +180,20 @@ export const QuizRunnerPage: React.FC<QuizRunnerPageProps> = ({
         studentAnswer: answers[q.id] || '',
       }));
 
-      const res = await api.post<{ success: boolean; submission: SubmissionResult }>(
+      // Backend returns a flat result: { success, submission_id, score, passed, details, ... }
+      const res = await api.post<{
+        success: boolean;
+        submission_id?: string;
+        score?: number;
+        passed?: boolean;
+        time_spent_seconds?: number;
+        attempt_number?: number;
+        total_questions?: number;
+        correct_count?: number;
+        details?: any[];
+        // fallback: nested submission object
+        submission?: SubmissionResult;
+      }>(
         `/quizzes/${quizId}/submit`,
         {
           sessionId: session.id,
@@ -140,10 +201,47 @@ export const QuizRunnerPage: React.FC<QuizRunnerPageProps> = ({
         }
       );
 
+      // Normalise: handle both flat and nested response shapes
+      const result: SubmissionResult = res.submission ?? {
+        id: res.submission_id ?? '',
+        submissionId: res.submission_id ?? '',
+        quizId,
+        score: res.score ?? 0,
+        passed: res.passed ?? false,
+        passingScore: 0,
+        totalQuestions: res.total_questions ?? 0,
+        correctQuestions: res.correct_count ?? 0,
+        attemptNumber: res.attempt_number ?? 1,
+        submittedAt: new Date().toISOString(),
+        explanations: (res.details ?? []).map((d: any) => ({
+          questionId: d.questionId ?? d.question_id ?? '',
+          type: d.questionType ?? d.question_type ?? 'multiple_choice',
+          isCorrect: d.isCorrect ?? d.is_correct ?? false,
+          correctAnswer: d.correctAnswer ?? d.correct_answer ?? '',
+          explanation: d.explanation ?? '',
+          studentAnswer: d.submittedAnswer ?? d.student_answer ?? '',
+        })),
+      };
+
       // Clear backup upon successful grading
       clearAttemptBackup(session.id);
 
-      onCompleted(res.submission);
+      // Async sync to Supabase Cloud Database (if configured)
+      syncSubmissionToSupabase({
+        quizId,
+        studentId: session.studentId,
+        sessionId: session.id,
+        score: result.score,
+        passed: result.passed,
+        timeSpentSeconds: session.timeLimitSeconds - remainingSeconds,
+        attemptNumber: result.attemptNumber,
+        metadata: {
+          totalQuestions: result.totalQuestions,
+          correctQuestions: result.correctQuestions,
+        },
+      }).catch((err) => console.warn('[Supabase Sync Non-blocking]:', err));
+
+      onCompleted(result);
     } catch (err: any) {
       setError(err.message || 'Failed to submit quiz. Please try again.');
       setIsSubmitting(false);
