@@ -70,18 +70,26 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 // ROUTES
 // ============================================================
 
+const router = express.Router();
+
 // Health check endpoint
-app.get('/api/v1/health', (_req: Request, res: Response) => {
+router.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'OK', timestamp: new Date() });
 });
 
-// Mount domain routes
-app.use('/api/v1/auth', authRoutes);
-app.use('/api/v1/questions', questionRoutes);
-app.use('/api/v1/quizzes', quizRoutes);
-app.use('/api/v1/quizzes', submissionRoutes);
-app.use('/api/v1/students', studentRoutes);
-app.use('/api/v1/admin', adminRoutes);
+// Domain routes
+router.use('/auth', authRoutes);
+router.use('/questions', questionRoutes);
+router.use('/quizzes', quizRoutes);
+router.use('/quizzes', submissionRoutes);
+router.use('/students', studentRoutes);
+router.use('/admin', adminRoutes);
+
+// Mount router with both /api/v1 and root prefixes for Vercel Serverless compatibility
+app.use('/api/v1', router);
+app.use('/v1', router);
+app.use('/api', router);
+app.use('/', router);
 
 // 404 Not Found Handler
 app.use((_req: Request, _res: Response) => {

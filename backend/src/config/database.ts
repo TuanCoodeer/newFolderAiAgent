@@ -6,6 +6,7 @@ dotenv.config();
 const isSSLRequired =
   process.env.DB_SSL === 'true' ||
   (process.env.DB_HOST && process.env.DB_HOST.includes('supabase')) ||
+  (process.env.DATABASE_URL && process.env.DATABASE_URL.includes('supabase')) ||
   Boolean(process.env.VERCEL);
 
 const dialectOptions = isSSLRequired
@@ -17,9 +18,12 @@ const dialectOptions = isSSLRequired
     }
   : {};
 
+import pg from 'pg';
+
 export const sequelize = process.env.DATABASE_URL
   ? new Sequelize(process.env.DATABASE_URL, {
       dialect: 'postgres',
+      dialectModule: pg,
       dialectOptions,
       pool: {
         min: parseInt(process.env.DB_POOL_MIN || '0'),
