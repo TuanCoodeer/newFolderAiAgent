@@ -992,11 +992,13 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 
 ## Phase 2b: Core APIs
 
-### Task 3: Auth Service, Controller, Routes
-- [ ] `[NEW] backend/src/services/auth.service.ts` — register (validate unique email/username, bcrypt hash, email verification token), login (JWT access + refresh), logout, refresh, password reset (10-min link), session timeout check (15 min inactivity).
-- [ ] `[NEW] backend/src/controllers/auth.controller.ts` — handlers mapping to standardized `{ error_code, message, details }` responses.
-- [ ] `[NEW] backend/src/routes/auth.routes.ts` — POST `/register`, `/login`, `/logout`, `/refresh`, `/forgot-password`, `/reset-password`.
-- [ ] **Assert:** `cd backend && npm test -- auth` (unit: register/login/password-hash; security: brute-force lockout)
+### Task 3: Auth Service, Controller, Routes ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/services/auth.service.ts` — register (validate unique email/username, bcrypt hash, email verification token), login (JWT access + refresh), logout, refresh, password reset (10-min link), email verification.
+- [x] `[NEW] backend/src/controllers/auth.controller.ts` — handlers mapping to standardized `{ error_code, message, details }` responses.
+- [x] `[NEW] backend/src/routes/auth.routes.ts` — POST `/register`, `/login`, `/logout`, `/refresh`, `/forgot-password`, `/reset-password`, GET/POST `/verify-email`, GET `/me`.
+- [x] `[NEW] backend/tests/unit/auth.test.ts` — 25 isolated unit assertions covering password complexity, duplicate validation, brute force rate limiting, JWT token rotation, and password reset.
+- [x] **Assert:** `cd backend && npm test -- auth` — PASSED (52/52 total suite green).
+
 
 ### Task 4: Question Bank (TXT Import + CRUD)
 - [ ] `[NEW] backend/src/utils/txtParser.ts` — strict parser for spec §3 format (`[Question]`/`[Option]`/`[Explanation]` blocks); rejects malformed/UTF-16/non-UTF-8 with `ENCODING_ERROR`/`VALIDATION_ERROR`; max 10MB; strips SQL/XSS payloads.

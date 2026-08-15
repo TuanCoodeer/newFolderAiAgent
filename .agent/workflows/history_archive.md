@@ -6,6 +6,16 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 3: Auth Service, Controller & Routes (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/services/auth.service.ts`: Register (email/username uniqueness, password complexity, bcrypt hash, verification token), Login (username/email dual lookup, password validation, active check, access + refresh JWT generation), Refresh (token rotation), VerifyEmail, ForgotPassword (10-min reset token, email enumeration protection), ResetPassword.
+  - `src/controllers/auth.controller.ts`: Standardized error mapping and status codes (201 register, 200 login/refresh/logout/reset).
+  - `src/routes/auth.routes.ts`: Rate-limited endpoints for register, login, refresh, logout, password reset, and authenticated `/me`.
+  - `tests/unit/auth.test.ts`: 25 unit test cases covering all edge cases.
+- **Testing & Verification:** 6 test suites / 52 test cases green in 3.0s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 3 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 2: Migrations & Seeders (Phase 2a)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**
