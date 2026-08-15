@@ -1000,12 +1000,14 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- auth` — PASSED (52/52 total suite green).
 
 
-### Task 4: Question Bank (TXT Import + CRUD)
-- [ ] `[NEW] backend/src/utils/txtParser.ts` — strict parser for spec §3 format (`[Question]`/`[Option]`/`[Explanation]` blocks); rejects malformed/UTF-16/non-UTF-8 with `ENCODING_ERROR`/`VALIDATION_ERROR`; max 10MB; strips SQL/XSS payloads.
-- [ ] `[NEW] backend/src/services/question.service.ts` — import with duplicate detection (exact text match → skip/replace/allow), parameterized queries only, question CRUD.
-- [ ] `[NEW] backend/src/controllers/question.controller.ts` — import (multer file), list (category/limit/pagination), get, update, delete handlers.
-- [ ] `[NEW] backend/src/routes/question.routes.ts` — POST `/questions/import`, GET `/questions`, CRUD routes (admin auth).
-- [ ] **Assert:** `cd backend && npm test -- question` (unit: txtParser valid/malformed/injection; duplicate detection)
+### Task 4: Question Bank (TXT Import + CRUD) ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/utils/txtParser.ts` — strict parser for spec §3 format (`[Question]`/`[Option]`/`[Explanation]` blocks); rejects malformed/UTF-16/non-UTF-8 with `ENCODING_ERROR`/`VALIDATION_ERROR`; max 10MB limit; strips SQL/XSS payloads.
+- [x] `[NEW] backend/src/services/question.service.ts` — import with duplicate detection (exact text match → skip/replace/allow), parameterized queries only, question CRUD with transaction safety.
+- [x] `[NEW] backend/src/controllers/question.controller.ts` — import (multer file or body content), list (category/limit/pagination/search), get, update, delete handlers.
+- [x] `[NEW] backend/src/routes/question.routes.ts` — POST `/questions/import` (1 req/min limit, admin/teacher guard), GET `/questions`, CRUD routes.
+- [x] `[NEW] backend/tests/unit/question.test.ts` — 19 isolated unit test assertions covering valid/malformed/XSS parsing, duplicate actions (skip, replace, allow), and CRUD controllers.
+- [x] **Assert:** `cd backend && npm test -- question` — PASSED (71/71 total suite green).
+
 
 ### Task 5: Quiz Management
 - [ ] `[NEW] backend/src/services/quiz.service.ts` — create quiz from question UUIDs, paginated list respecting `access_level` + enrollment, get detail (never exposes correct_answer to students), publish, update, delete.

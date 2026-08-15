@@ -6,6 +6,17 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 4: Question Bank (TXT Import + CRUD) (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/utils/txtParser.ts`: Strict SPEC §3 format parser for `multiple_choice`, `true_false`, and `short_answer`. Rejects UTF-16 BOM and non-UTF-8 encodings, caps file size at 10MB, and sanitizes XSS scripts.
+  - `src/services/question.service.ts`: Import engine with duplicate resolution policies (skip, replace, allow), transaction atomicity, and CRUD methods with filtering, search, and pagination.
+  - `src/controllers/question.controller.ts`: Handlers for multipart file upload (multer) or raw text payloads, list, get, create, update, delete.
+  - `src/routes/question.routes.ts`: Secured with `importLimiter` (1 req/min), 10MB memory limits, and RBAC (`requireRole('admin', 'teacher')`).
+  - `tests/unit/question.test.ts`: 19 unit test cases asserting parser rigor, duplicate handling, and CRUD controllers.
+- **Testing & Verification:** 7 test suites / 71 test cases green in 3.2s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 4 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 3: Auth Service, Controller & Routes (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

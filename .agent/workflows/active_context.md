@@ -1,10 +1,10 @@
 ---
-status: TASK_3_DONE_READY_TASK_4
+status: TASK_4_DONE_READY_TASK_5
 active_phase: "Phase 2: Core Quiz & Assessment Engine"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 4: Question Bank (TXT Import + CRUD) (Phase 2b)"
+active_task: "Task 5: Quiz Management (Phase 2b)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 3 DONE — Auth Service, Controller & Routes, 52/52 tests green
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 4 DONE — Question Bank TXT Import & CRUD, 71/71 tests green
 
 ---
 
@@ -44,6 +44,18 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 4 DONE (/build)
+- **Status:** Task 4 "Question Bank (TXT Import + CRUD)" completed.
+- **Delivered:**
+  - `src/utils/txtParser.ts`: Strict SPEC §3 parser supporting multiple_choice, true_false, and short_answer. Rejects UTF-16 BOM, malformed syntax, enforce options count, and sanitizes XSS injection payloads.
+  - `src/services/question.service.ts`: Import logic with duplicate detection actions (skip, replace, allow), transaction-safe creation, and complete CRUD with pagination, search, and filtering.
+  - `src/controllers/question.controller.ts`: Handlers for import (multer upload or raw body), list, get, create, update, delete.
+  - `src/routes/question.routes.ts`: Routes protected with rate limiter (`importLimiter`), file filter (10MB max), and RBAC (`requireRole('admin', 'teacher')`).
+  - `tests/unit/question.test.ts`: 19 unit test assertions covering all positive and negative parsing/import/CRUD boundaries.
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__ tests/unit` 71/71 PASS (3.6s).
+- **Spec-Reflector sync:** SPEC-2.0 Task 4 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 5: Quiz Management (Phase 2b).
 
 ### Session 2026-08-15 — Task 3 DONE (/build)
 - **Status:** Task 3 "Auth Service, Controller, Routes" completed.
