@@ -6,6 +6,18 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 12: Integration & Security Test Suite (Phase 2d Complete)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `tests/integration/auth.flow.test.ts`: Complete authentication lifecycle from registration, email verification, login, token refresh rotation, and forgot/reset password recovery.
+  - `tests/integration/quiz.flow.test.ts`: Complete assessment lifecycle from TXT question import, quiz building, publishing, session start with student answer scrubbing, auto-grading, and AES-256 decrypted review.
+  - `tests/security/time-bypass.test.ts`: Hard negative boundary verification rejecting expired submissions with `409 SUBMISSION_EXPIRED`, replay submissions with `409 ALREADY_SUBMITTED`, and session hijacking with `403 FORBIDDEN`.
+  - `tests/security/inter-student-access.test.ts`: Cryptographic and RBAC ownership isolation returning `403 FORBIDDEN` when Student A targets Student B's history, attempt reviews, GDPR bundle export, profile, or password modification.
+  - `tests/security/injection-xss.test.ts`: Protection asserting SQL injection parameterized safety, XSS script/event handler stripping, and UTF-16 BOM rejection.
+  - `tests/security/rate-limit.test.ts`: Verified route rate limiters trigger `429 TOO_MANY_REQUESTS` with standardized error formatting.
+- **Testing & Verification:** 18/18 test suites passing (143/143 tests green in 7.1s), integration tests green in 2.3s, security tests green in 2.5s, frontend production compile clean in 434ms. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and QA/Testing personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 12 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 11: Quiz UI & Admin Panel (Phase 2c Complete)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

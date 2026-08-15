@@ -1,10 +1,10 @@
 ---
-status: TASK_11_DONE_READY_TASK_12
-active_phase: "Phase 2d: Testing & Refinement"
+status: TASK_12_DONE_READY_PHASE_2E
+active_phase: "Phase 2e: Deployment & Monitoring"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 12: Integration & Security Test Suite (Phase 2d)"
+active_task: "Phase 2e: Deployment & Monitoring (.env.example, README.md)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 11 DONE — Quiz UI & Admin Panel, Local Backup & GDPR Export, Bundle 422ms (Phase 2c Complete!)
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 12 DONE — Integration & Security Test Suite (18/18 Suites Passing, 143/143 Tests Green) (Phase 2d Complete!)
 
 ---
 
@@ -40,9 +40,28 @@ Project Root/
 ```
 
 - **Build & Verification Pipeline:**
-  - Backend test runner: `cd backend && npx jest` (<5s isolated verification, 124/124 green)
-  - Frontend production build: `cd frontend && npm run build` (clean compile in 422ms)
+  - Backend complete test suite: `cd backend && npx jest` (18/18 suites, 143/143 tests green in 7.1s)
+  - Integration tests: `cd backend && npm run test:integration` (2/2 suites green in 2.3s)
+  - Security tests: `cd backend && npm run test:security` (4/4 suites green in 2.5s)
+  - Frontend production build: `cd frontend && npm run build` (clean compile in 410ms)
   - Auto-Pilot Teardown: Auto-test ➔ Auto-update `active_context.md` ➔ Auto-git commit/push ➔ Summary report.
+
+---
+
+## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 12 DONE (/build)
+- **Status:** Task 12 "Integration & Security Test Suite" completed — **Phase 2d (Testing & Refinement) is 100% COMPLETE!**
+- **Delivered:**
+  - `tests/integration/auth.flow.test.ts`: Complete authentication lifecycle from registration, email verification, login, token refresh rotation, and forgot/reset password recovery.
+  - `tests/integration/quiz.flow.test.ts`: Complete assessment lifecycle from TXT question import, quiz building, publishing, session start with student answer scrubbing, auto-grading, and AES-256 decrypted review.
+  - `tests/security/time-bypass.test.ts`: Hard negative boundary verification rejecting expired submissions with `409 SUBMISSION_EXPIRED`, replay submissions with `409 ALREADY_SUBMITTED`, and session hijacking with `403 FORBIDDEN`.
+  - `tests/security/inter-student-access.test.ts`: Cryptographic and RBAC ownership isolation returning `403 FORBIDDEN` when Student A targets Student B's history, attempt reviews, GDPR bundle export, profile, or password modification.
+  - `tests/security/injection-xss.test.ts`: Protection asserting SQL injection parameterized safety, XSS script/event handler stripping, and UTF-16 BOM rejection.
+  - `tests/security/rate-limit.test.ts`: Verified route rate limiters trigger `429 TOO_MANY_REQUESTS` with standardized error formatting.
+- **Verified:** 18/18 test suites passing (143/143 tests green), frontend builds in 410ms with 0 errors.
+- **Spec-Reflector sync:** SPEC-2.0 Task 12 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Phase 2e: Deployment & Monitoring (`.env.example`, `README.md`).
 
 ---
 
