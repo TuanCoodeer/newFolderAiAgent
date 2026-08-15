@@ -6,6 +6,16 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 7: History & Student Profile (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/services/student.service.ts`: Quiz submission history pagination, attempt detail with server-side AES-256 answer decryption and explanation hydration, student profile retrieval/updating with email uniqueness verification, password change with old-password verification and complexity checks, and GDPR Article 20 data portability export bundle.
+  - `src/controllers/student.controller.ts`: Express controllers with strict `403 FORBIDDEN` boundary enforcement against inter-student access.
+  - `src/routes/student.routes.ts`: Routes with authentication, ownership guards, and `historyLimiter` (100 req/min).
+  - `tests/unit/student.test.ts`: 12 unit assertions verifying inter-student access rejection, answer decryption, email uniqueness, password change, and GDPR export structure.
+- **Testing & Verification:** 10 test suites / 110 test cases green in 3.7s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 7 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 6: Quiz Session, Submission & Auto-Grade (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

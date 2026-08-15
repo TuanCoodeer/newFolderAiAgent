@@ -1026,11 +1026,13 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- submission` — PASSED (98/98 total suite green).
 
 
-### Task 7: History & Student Profile
-- [ ] `[NEW] backend/src/services/student.service.ts` — quiz-history (paginated, ownership-checked), attempt detail (decrypt answers server-side), profile get/update, password change (old_password required), data export (GDPR).
-- [ ] `[NEW] backend/src/controllers/student.controller.ts` — handlers with 403 on cross-student access.
-- [ ] `[NEW] backend/src/routes/student.routes.ts` — GET `/students/:id/quiz-history`, `/:attemptId`, GET/PUT `/students/:id`, `/students/:id/export`.
-- [ ] **Assert:** `cd backend && npm test -- student` (inter-student 403 test)
+### Task 7: History & Student Profile ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/services/student.service.ts` — quiz-history (paginated, ownership-checked), attempt detail (decrypt answers server-side), profile get/update, password change (old_password required), data export (GDPR compliant).
+- [x] `[NEW] backend/src/controllers/student.controller.ts` — handlers with 403 on cross-student access.
+- [x] `[NEW] backend/src/routes/student.routes.ts` — GET `/students/:id/quiz-history`, `/:attemptId`, GET/PUT `/students/:id`, `/students/:id/export`, PUT `/students/:id/password` (guarded by `historyLimiter`).
+- [x] `[NEW] backend/tests/unit/student.test.ts` — 12 unit test assertions covering inter-student 403 isolation, answer decryption, email uniqueness, password change, and GDPR data bundle structure.
+- [x] **Assert:** `cd backend && npm test -- student` — PASSED (110/110 total suite green).
+
 
 ### Task 8: Admin Endpoints
 - [ ] `[NEW] backend/src/services/admin.service.ts` — create student (temporary password), soft/hard delete (90-day retention, hard delete requires reason + audit), adjust-score (audit-logged, reason required).
