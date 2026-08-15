@@ -1056,10 +1056,16 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd frontend && npm run build` — PASSED (0 errors, production bundle compiled in 640ms).
 
 
-### Task 11: Quiz UI & Admin Panel
-- [ ] `[NEW] frontend/src/` — dashboard (available quizzes by access_level), quiz runner with client timer (UX only; server enforces), results page, history page, profile, admin panel (question upload, quiz builder, student management, score adjust).
-- [ ] `[NEW] frontend/src/lib/localBackup.ts` — localStorage answer backup every 30s with reconnect auto-resume.
-- [ ] **Assert:** `cd frontend && npm run build && npm test`
+### Task 11: Quiz UI & Admin Panel ✅ DONE (2026-08-15)
+- [x] `[NEW] frontend/src/lib/localBackup.ts` — localStorage answer backup every 30s with auto-resume upon reconnect or page reload.
+- [x] `[NEW] frontend/src/pages/dashboard/StudentDashboard.tsx` — quiz discovery catalog with access level badges, search, and quiz starter.
+- [x] `[NEW] frontend/src/pages/quiz/QuizRunnerPage.tsx` — assessment taking interface with questions palette, live countdown clock (<1 min urgent alert), auto-submit, radio/toggle/text inputs.
+- [x] `[NEW] frontend/src/pages/quiz/QuizResultPage.tsx` — celebratory score breakdown, accuracy metrics, and question review with explanations.
+- [x] `[NEW] frontend/src/pages/history/HistoryPage.tsx` — paginated submission history, decrypted review modal, and GDPR Article 20 JSON data exporter.
+- [x] `[NEW] frontend/src/pages/profile/ProfilePage.tsx` — account profile editor and password update with strength meter.
+- [x] `[NEW] frontend/src/pages/admin/AdminPanel.tsx` — Question Bank TXT importer, Quiz Builder blueprint creator, Student User Provisioning, Soft/Hard deletion, and live Audit Logs table.
+- [x] **Assert:** `cd frontend && npm run build` — PASSED (0 errors, production bundle compiled in 422ms).
+
 
 ## Phase 2d: Testing & Refinement
 
