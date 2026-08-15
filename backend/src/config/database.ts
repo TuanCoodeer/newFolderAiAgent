@@ -1,12 +1,14 @@
-import { Sequelize } from 'sequelize';
-import dotenv from 'dotenv';
+import pg from 'pg';
 
-dotenv.config();
+const connectionUri =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_PRISMA_URL;
 
 const isSSLRequired =
   process.env.DB_SSL === 'true' ||
   (process.env.DB_HOST && process.env.DB_HOST.includes('supabase')) ||
-  (process.env.DATABASE_URL && process.env.DATABASE_URL.includes('supabase')) ||
+  (connectionUri && connectionUri.includes('supabase')) ||
   Boolean(process.env.VERCEL);
 
 const dialectOptions = isSSLRequired
@@ -18,10 +20,8 @@ const dialectOptions = isSSLRequired
     }
   : {};
 
-import pg from 'pg';
-
-export const sequelize = process.env.DATABASE_URL
-  ? new Sequelize(process.env.DATABASE_URL, {
+export const sequelize = connectionUri
+  ? new Sequelize(connectionUri, {
       dialect: 'postgres',
       dialectModule: pg,
       dialectOptions,
@@ -38,9 +38,9 @@ export const sequelize = process.env.DATABASE_URL
       },
     })
   : new Sequelize(
-      process.env.DB_NAME || 'quiz_system_db',
+      process.env.DB_NAME || 'postgres',
       process.env.DB_USER || 'postgres',
-      process.env.DB_PASSWORD || 'postgres',
+      process.env.DB_PASSWORD || '',
       {
         host: process.env.DB_HOST || 'localhost',
         port: parseInt(process.env.DB_PORT || '5432'),
@@ -49,7 +49,7 @@ export const sequelize = process.env.DATABASE_URL
         dialectOptions,
         pool: {
           min: parseInt(process.env.DB_POOL_MIN || '0'),
-          max: parseInt(process.env.DB_POOL_MAX || '10'),
+          max: parseInt(process.env.DB_POOL_MAX || '5'),
           acquire: 30000,
           idle: 10000,
         },
