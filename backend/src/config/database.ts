@@ -45,6 +45,7 @@ export const sequelize = process.env.DATABASE_URL
         host: process.env.DB_HOST || 'localhost',
         port: parseInt(process.env.DB_PORT || '5432'),
         dialect: 'postgres',
+        dialectModule: pg,
         dialectOptions,
         pool: {
           min: parseInt(process.env.DB_POOL_MIN || '0'),
