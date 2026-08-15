@@ -23,25 +23,29 @@ export const createAppError = (
 };
 
 export const errorHandler = (
-  err: AppError,
+  err: any,
   req: Request,
   res: Response,
   _next: NextFunction
 ): void => {
-  const status = err.status || 500;
-  const code = err.code || 'INTERNAL_ERROR';
-  const message = err.message || 'Internal server error';
+  const status = err.status || (err.name?.includes('Sequelize') ? 500 : 500);
+  const code = err.code || err.name || 'INTERNAL_ERROR';
+  
+  // Extract specific message from Sequelize errors if present
+  const dbDetail = err.original?.message || err.parent?.message;
+  const message = dbDetail ? `Database Error: ${dbDetail}` : err.message || 'Internal server error';
 
   logger.error(`[${code}] ${message}`, {
     path: req.path,
     method: req.method,
     userId: (req as any).user?.id,
+    stack: err.stack,
     details: err.details,
   });
 
   res.status(status).json({
     error_code: code,
-    message: err.message || message,
-    details: err.details,
+    message,
+    details: err.details || (dbDetail ? { dbError: dbDetail } : undefined),
   });
 };
