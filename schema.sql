@@ -1,6 +1,6 @@
 -- =============================================================================
 -- SUPABASE POSTGRESQL SCHEMA FOR QUIZ & ASSESSMENT PLATFORM
--- Production-Ready, Zero-Error Architecture with RLS & Auto UUIDs
+-- 100% Idempotent (Re-runnable safely without errors) + Full Sequelize Mapping
 -- =============================================================================
 
 -- Enable UUID extension
@@ -11,21 +11,28 @@ CREATE TABLE IF NOT EXISTS public.users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     username VARCHAR(100) UNIQUE NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
-    full_name VARCHAR(255),
-    role VARCHAR(50) DEFAULT 'student' CHECK (role IN ('student', 'teacher', 'admin')),
+    full_name VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(50) DEFAULT 'student',
     email_verified BOOLEAN DEFAULT FALSE,
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Ensure password_hash exists if table was created previously without it
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255);
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS full_name VARCHAR(255);
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN DEFAULT FALSE;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE;
+
 -- 2. QUESTIONS TABLE
 CREATE TABLE IF NOT EXISTS public.questions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     text TEXT NOT NULL,
-    question_type VARCHAR(50) NOT NULL CHECK (question_type IN ('multiple_choice', 'true_false', 'short_answer')),
+    question_type VARCHAR(50) NOT NULL DEFAULT 'multiple_choice',
     category VARCHAR(100) DEFAULT 'General',
-    difficulty VARCHAR(50) DEFAULT 'medium' CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    difficulty VARCHAR(50) DEFAULT 'medium',
     explanation TEXT,
     created_by_id UUID REFERENCES public.users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -50,7 +57,7 @@ CREATE TABLE IF NOT EXISTS public.quizzes (
     description TEXT,
     time_limit_minutes INTEGER NOT NULL DEFAULT 30,
     passing_score INTEGER NOT NULL DEFAULT 60,
-    access_level VARCHAR(50) DEFAULT 'PUBLIC' CHECK (access_level IN ('PUBLIC', 'CLASS_RESTRICTED', 'PRIVATE')),
+    access_level VARCHAR(50) DEFAULT 'PUBLIC',
     is_published BOOLEAN DEFAULT FALSE,
     created_by_id UUID REFERENCES public.users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -79,7 +86,7 @@ CREATE TABLE IF NOT EXISTS public.quiz_sessions (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 7. QUIZ SUBMISSIONS TABLE (Primary Results Storage)
+-- 7. QUIZ SUBMISSIONS TABLE
 CREATE TABLE IF NOT EXISTS public.quiz_submissions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     quiz_id UUID NOT NULL REFERENCES public.quizzes(id) ON DELETE CASCADE,
@@ -132,10 +139,9 @@ CREATE INDEX IF NOT EXISTS idx_student_answers_subid ON public.student_answers(s
 
 -- =============================================================================
 -- ROW LEVEL SECURITY (RLS) POLICIES
--- Configured for secure public and authenticated access
+-- Drop existing policies first to guarantee 0 errors when re-running
 -- =============================================================================
 
--- Enable RLS on all tables
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.questions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.question_options ENABLE ROW LEVEL SECURITY;
@@ -146,62 +152,64 @@ ALTER TABLE public.quiz_submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.student_answers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
--- 1. Quizzes: Anyone can read published quizzes
+-- 1. Quizzes Policies
+DROP POLICY IF EXISTS "Allow public read published quizzes" ON public.quizzes;
 CREATE POLICY "Allow public read published quizzes"
     ON public.quizzes FOR SELECT
-    USING (is_published = TRUE OR true);
+    USING (true);
 
+DROP POLICY IF EXISTS "Allow public insert/update quizzes" ON public.quizzes;
 CREATE POLICY "Allow public insert/update quizzes"
     ON public.quizzes FOR ALL
     USING (true)
     WITH CHECK (true);
 
--- 2. Questions & Options: Allow public read & insert
+-- 2. Questions & Options Policies
+DROP POLICY IF EXISTS "Allow public read questions" ON public.questions;
 CREATE POLICY "Allow public read questions"
-    ON public.questions FOR SELECT
-    USING (true);
-
-CREATE POLICY "Allow public insert questions"
     ON public.questions FOR ALL
     USING (true)
     WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public read options" ON public.question_options;
 CREATE POLICY "Allow public read options"
-    ON public.question_options FOR SELECT
-    USING (true);
-
-CREATE POLICY "Allow public insert options"
     ON public.question_options FOR ALL
     USING (true)
     WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public read quiz_questions" ON public.quiz_questions;
 CREATE POLICY "Allow public read quiz_questions"
     ON public.quiz_questions FOR ALL
     USING (true)
     WITH CHECK (true);
 
--- 3. Sessions & Submissions: Allow public insert & read for student participation
+-- 3. Sessions & Submissions Policies
+DROP POLICY IF EXISTS "Allow public insert and select quiz_sessions" ON public.quiz_sessions;
 CREATE POLICY "Allow public insert and select quiz_sessions"
     ON public.quiz_sessions FOR ALL
     USING (true)
     WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public insert and select quiz_submissions" ON public.quiz_submissions;
 CREATE POLICY "Allow public insert and select quiz_submissions"
     ON public.quiz_submissions FOR ALL
     USING (true)
     WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public insert and select student_answers" ON public.student_answers;
 CREATE POLICY "Allow public insert and select student_answers"
     ON public.student_answers FOR ALL
     USING (true)
     WITH CHECK (true);
 
--- 4. Users & Audit Logs
+-- 4. Users & Audit Logs Policies
+DROP POLICY IF EXISTS "Allow public access users" ON public.users;
 CREATE POLICY "Allow public access users"
     ON public.users FOR ALL
     USING (true)
     WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow public insert audit_logs" ON public.audit_logs;
 CREATE POLICY "Allow public insert audit_logs"
     ON public.audit_logs FOR ALL
     USING (true)
