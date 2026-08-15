@@ -6,6 +6,14 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 9: Wire Routes into App (Phase 2b Complete)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/index.ts`: Mounted all domain routes (`/api/v1/auth`, `/api/v1/questions`, `/api/v1/quizzes`, `/api/v1/students`, `/api/v1/admin`), configured Helmet Content Security Policy (CSP), CORS origin whitelist, global `apiLimiter` rate limiter, JSON/URL-encoded 10MB payload body parsers, health check endpoint (`/api/v1/health`), and centralized error / 404 handlers.
+  - `tests/unit/app.test.ts`: 4 unit test assertions verifying express app container, health check endpoint (`/api/v1/health`), and database connection bootstrap.
+- **Testing & Verification:** 12 test suites / 124 test cases green in 4.4s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 9 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 8: Admin Endpoints (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

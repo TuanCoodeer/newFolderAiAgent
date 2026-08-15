@@ -1042,9 +1042,11 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- admin` — PASSED (120/120 total suite green).
 
 
-### Task 9: Wire Routes into App
-- [ ] Edit `backend/src/index.ts` — mount all route modules, mount audit logger + rate limiters, add CSP header via helmet config.
-- [ ] **Assert:** `cd backend && npm run typecheck && npm test` (full suite green)
+### Task 9: Wire Routes into App ✅ DONE (2026-08-15)
+- [x] Edit `backend/src/index.ts` — mount all route modules (`/auth`, `/questions`, `/quizzes`, `/students`, `/admin`), mount audit logger + global rate limiters, add CSP header via helmet config, configure CORS origin and 404 handler.
+- [x] `[NEW] backend/tests/unit/app.test.ts` — unit assertions verifying express app container, health check endpoint (`/api/v1/health`), and database connection boot.
+- [x] **Assert:** `cd backend && npm run typecheck && npm test` — PASSED (124/124 total suite green).
+
 
 ## Phase 2c: Frontend (post-backend)
 

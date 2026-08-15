@@ -1,10 +1,10 @@
 ---
-status: TASK_8_DONE_READY_TASK_9
-active_phase: "Phase 2: Core Quiz & Assessment Engine"
+status: TASK_9_DONE_READY_TASK_10
+active_phase: "Phase 2c: Frontend Application"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 9: Wire Routes into App (Phase 2b)"
+active_task: "Task 10: Frontend Scaffold & Auth Pages (Phase 2c)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 8 DONE — Admin Endpoints & Governance, 120/120 tests green
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 9 DONE — App Routes & Container Wired, 124/124 tests green (Phase 2b Complete!)
 
 ---
 
@@ -44,6 +44,15 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 9 DONE (/build)
+- **Status:** Task 9 "Wire Routes into App" completed — **Phase 2b (Core Backend APIs) is 100% COMPLETE!**
+- **Delivered:**
+  - `src/index.ts`: Mounted all domain routes (`/api/v1/auth`, `/api/v1/questions`, `/api/v1/quizzes`, `/api/v1/students`, `/api/v1/admin`), configured Helmet Content Security Policy (CSP), CORS origin whitelist, global `apiLimiter` rate limiter, JSON/URL-encoded 10MB payload body parsers, health check endpoint (`/api/v1/health`), and centralized error / 404 handlers.
+  - `tests/unit/app.test.ts`: 4 unit test assertions verifying express app container, health check endpoint (`/api/v1/health`), and database connection bootstrap.
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__ tests/unit` 124/124 PASS (4.8s).
+- **Spec-Reflector sync:** SPEC-2.0 Task 9 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 10: Frontend Scaffold & Auth Pages (Phase 2c).
 
 ### Session 2026-08-15 — Task 8 DONE (/build)
 - **Status:** Task 8 "Admin Endpoints" completed.
