@@ -1,4 +1,4 @@
-import express, { Express, Request, Response, NextFunction } from 'express';
+﻿import express, { Express, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import 'express-async-errors';
@@ -44,7 +44,7 @@ app.get('/api/v1/health', (req: Request, res: Response) => {
 // app.use('/api/v1/admin', adminRoutes);
 
 // 404 handler
-app.use((req: Request, res: Response) => {
+app.use((_req: Request, _res: Response) => {
   const err: AppError = new Error('Route not found');
   err.status = 404;
   err.code = 'NOT_FOUND';
@@ -87,3 +87,4 @@ const startServer = async (): Promise<void> => {
 startServer();
 
 export default app;
+

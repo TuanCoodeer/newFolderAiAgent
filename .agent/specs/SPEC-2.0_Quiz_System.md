@@ -976,12 +976,12 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 
 ## Phase 2a: Backend Foundation (middleware, security, data)
 
-### Task 1: Auth & Security Middleware
-- [ ] `[NEW] backend/src/middleware/auth.ts` — JWT verification (`jwtConfig.accessSecret`), attaches `req.user`, 401 on missing/invalid token; `requireRole('admin'|'student')` guard factory.
-- [ ] `[NEW] backend/src/middleware/rateLimiter.ts` — express-rate-limit presets per route: login (10/15min per username), register (5/hr per IP), submit (10/min per student), import (1/min per admin), history (100/min).
-- [ ] `[NEW] backend/src/middleware/auditLogger.ts` — writes `AuditLog` rows (actor_id, action, resource_type, resource_id, changes, reason) for CREATE_USER, DELETE_ACCOUNT, MODIFY_SCORE, DELETE_QUIZ.
-- [ ] `[NEW] backend/src/middleware/csrf.ts` — CSRF token header validation for state-changing routes (JWT-bearer exemption path included).
-- [ ] **Assert:** `cd backend && npm run typecheck && npm run lint`
+### Task 1: Auth & Security Middleware ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/middleware/auth.ts` — JWT verification (`jwtConfig.accessSecret`), attaches `req.user`, 401 on missing/invalid token; `requireRole('admin'|'student')` guard factory.
+- [x] `[NEW] backend/src/middleware/rateLimiter.ts` — express-rate-limit presets per route: login (10/15min per username), register (5/hr per IP), submit (10/min per student), import (1/min per admin), history (100/min).
+- [x] `[NEW] backend/src/middleware/auditLogger.ts` — writes `AuditLog` rows (actor_id, action, resource_type, resource_id, changes, reason) for CREATE_USER, DELETE_ACCOUNT, MODIFY_SCORE, DELETE_QUIZ.
+- [x] `[NEW] backend/src/middleware/csrf.ts` — CSRF token header validation for state-changing routes (JWT-bearer exemption path included).
+- [x] **Assert:** `cd backend && npm run typecheck && npm run lint` — PASSED; middleware tests 20/20 green.
 
 ### Task 2: Migrations & Seeders
 - [ ] `[NEW] backend/src/database/migrations/` — Sequelize migrations for all 8 tables mirroring models (uuid PKs, DECIMAL(5,2) score, unique `(quiz_id, student_id, attempt_number)`, indexes from spec §2.2).

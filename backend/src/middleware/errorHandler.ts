@@ -7,11 +7,26 @@ export interface AppError extends Error {
   details?: Record<string, any>;
 }
 
+export const createAppError = (
+  status: number,
+  code: string,
+  message: string,
+  details?: Record<string, any>
+): AppError => {
+  const err: AppError = new Error(message);
+  err.status = status;
+  err.code = code;
+  if (details) {
+    err.details = details;
+  }
+  return err;
+};
+
 export const errorHandler = (
   err: AppError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   const status = err.status || 500;
   const code = err.code || 'INTERNAL_ERROR';

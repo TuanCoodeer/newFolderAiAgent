@@ -1,14 +1,14 @@
 ---
-status: PLAN_READY_READY_FOR_BUILD
+status: TASK_1_DONE_READY_TASK_2
 active_phase: "Phase 2: Core Quiz & Assessment Engine"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 1: Auth & Security Middleware (Phase 2a)"
+active_task: "Task 2: Migrations & Seeders (Phase 2a)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
-git_repo: "NONE (initialized 2026-08-14; checksum validation available after first commit)"
+git_repo: "github.com/1jehuang/jcode (initialized 2026-08-14)"
 memory_links:
   architecture: ".agent/docs/ARCHITECTURE.md"
   features: ".agent/docs/FEATURES.md"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-14 | **Status:** PLAN READY — SPEC-2.0 audit-hardened, Work Checkpoint Matrix appended
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 1 DONE — Auth & Security Middleware, 20/20 tests green
 
 ---
 
@@ -44,6 +44,14 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 1 DONE (/build)
+- **Status:** Task 1 "Auth & Security Middleware" completed and committed.
+- **Delivered:** `auth.ts` (JWT verify + `req.user` attach + `requireRole`), `rateLimiter.ts` (login 10/15min, register 5/hr/IP, submit 10/min, import 1/min, history 100/min), `auditLogger.ts` (`writeAuditLog` + `audit` middleware factory), `csrf.ts` (header-vs-cookie check, bearer exemption). Tests in `src/middleware/__tests__/` (20 cases).
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__` 20/20 PASS.
+- **Also fixed:** mojibake in `index.ts` startup log; `errorHandler.ts` gained `createAppError` helper; `Question.ts` named index; `.eslintrc.json` rule-name typo; ARCHITECTURE.md hydrated.
+- **Spec-Reflector sync:** SPEC-2.0 Task 1 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 2: Migrations & Seeders (Phase 2a).
 
 ### Session 2026-08-14 — PLAN v2.4 Appended to SPEC-2.0
 - **Status:** Ready for `/build`.

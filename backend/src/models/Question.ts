@@ -36,7 +36,6 @@ Question.init(
     category: {
       type: DataTypes.STRING(100),
       allowNull: false,
-      index: true,
     },
     difficulty: {
       type: DataTypes.ENUM('easy', 'medium', 'hard'),
@@ -58,6 +57,12 @@ Question.init(
     tableName: 'questions',
     timestamps: true,
     underscored: true,
+    indexes: [
+      {
+        fields: ['category'],
+        name: 'idx_questions_category',
+      },
+    ],
   }
 );
 
