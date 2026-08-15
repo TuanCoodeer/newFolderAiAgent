@@ -6,6 +6,16 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 5: Quiz Management (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/services/quiz.service.ts`: Transaction-safe quiz builder (title, description, timeLimitMinutes, passingScore, accessLevel, question linking via `QuizQuestion`), role-based quiz discovery (students only see published & permitted quizzes), student answer scrubbing (`isCorrect` and `explanation` stripped from response payloads), publish validation (enforces question count >= 1), update and deletion.
+  - `src/controllers/quiz.controller.ts`: Express controllers for create, list, get, update, publish, and delete.
+  - `src/routes/quiz.routes.ts`: Routes with authentication and role-based guards (`requireRole('admin', 'teacher')`).
+  - `tests/unit/quiz.test.ts`: 16 unit assertions verifying answer scrubbing, RBAC visibility, validation limits, and CRUD flows.
+- **Testing & Verification:** 8 test suites / 87 test cases green in 3.4s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 5 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 4: Question Bank (TXT Import + CRUD) (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

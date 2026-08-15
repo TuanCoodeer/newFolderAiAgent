@@ -1009,11 +1009,13 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- question` — PASSED (71/71 total suite green).
 
 
-### Task 5: Quiz Management
-- [ ] `[NEW] backend/src/services/quiz.service.ts` — create quiz from question UUIDs, paginated list respecting `access_level` + enrollment, get detail (never exposes correct_answer to students), publish, update, delete.
-- [ ] `[NEW] backend/src/controllers/quiz.controller.ts` — CRUD handlers.
-- [ ] `[NEW] backend/src/routes/quiz.routes.ts` — POST `/quizzes`, GET `/quizzes`, GET `/quizzes/:id`, PUT, DELETE.
-- [ ] **Assert:** `cd backend && npm test -- quiz` (access-control: CLASS_RESTRICTED/PRIVATE visibility)
+### Task 5: Quiz Management ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/services/quiz.service.ts` — create quiz from question UUIDs, paginated list respecting `access_level` + role, get detail (strictly scrubs `isCorrect` & explanations for students), publish (enforces question count >= 1), update, delete.
+- [x] `[NEW] backend/src/controllers/quiz.controller.ts` — CRUD handlers with standardized error envelopes.
+- [x] `[NEW] backend/src/routes/quiz.routes.ts` — POST `/quizzes`, GET `/quizzes`, GET `/quizzes/:id`, PUT `/quizzes/:id`, PATCH `/quizzes/:id/publish`, DELETE `/quizzes/:id` (RBAC protected).
+- [x] `[NEW] backend/tests/unit/quiz.test.ts` — 16 isolated unit assertions covering answer scrubbing, access control (PUBLIC/CLASS_RESTRICTED/PRIVATE), question linking, and CRUD operations.
+- [x] **Assert:** `cd backend && npm test -- quiz` — PASSED (87/87 total suite green).
+
 
 ### Task 6: Quiz Session, Submission & Auto-Grade
 - [ ] `[NEW] backend/src/services/grading.service.ts` — compare answers (MC exact, T/F exact, short-answer case-insensitive + whitespace normalization); compute `score DECIMAL(5,2)`, `passed`, per-question correctness + explanations.

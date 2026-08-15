@@ -1,10 +1,10 @@
 ---
-status: TASK_4_DONE_READY_TASK_5
+status: TASK_5_DONE_READY_TASK_6
 active_phase: "Phase 2: Core Quiz & Assessment Engine"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 5: Quiz Management (Phase 2b)"
+active_task: "Task 6: Quiz Session, Submission & Auto-Grade (Phase 2b)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 4 DONE — Question Bank TXT Import & CRUD, 71/71 tests green
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 5 DONE — Quiz Management Engine, 87/87 tests green
 
 ---
 
@@ -44,6 +44,17 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 5 DONE (/build)
+- **Status:** Task 5 "Quiz Management" completed.
+- **Delivered:**
+  - `src/services/quiz.service.ts`: Transaction-safe quiz builder (title, description, time limit, passing score, access level, question linking via `QuizQuestion`), role-based quiz discovery (students only see published & permitted quizzes), student answer scrubbing (`isCorrect` and `explanation` stripped from response payloads), publish validation (enforces question count >= 1), update and deletion.
+  - `src/controllers/quiz.controller.ts`: Express controllers for create, list, get, update, publish, and delete.
+  - `src/routes/quiz.routes.ts`: Routes with authentication and role-based guards (`requireRole('admin', 'teacher')`).
+  - `tests/unit/quiz.test.ts`: 16 unit assertions verifying answer scrubbing, RBAC visibility, validation limits, and CRUD flows.
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__ tests/unit` 87/87 PASS (3.7s).
+- **Spec-Reflector sync:** SPEC-2.0 Task 5 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 6: Quiz Session, Submission & Auto-Grade (Phase 2b).
 
 ### Session 2026-08-15 — Task 4 DONE (/build)
 - **Status:** Task 4 "Question Bank (TXT Import + CRUD)" completed.
