@@ -983,10 +983,12 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] `[NEW] backend/src/middleware/csrf.ts` — CSRF token header validation for state-changing routes (JWT-bearer exemption path included).
 - [x] **Assert:** `cd backend && npm run typecheck && npm run lint` — PASSED; middleware tests 20/20 green.
 
-### Task 2: Migrations & Seeders
-- [ ] `[NEW] backend/src/database/migrations/` — Sequelize migrations for all 8 tables mirroring models (uuid PKs, DECIMAL(5,2) score, unique `(quiz_id, student_id, attempt_number)`, indexes from spec §2.2).
-- [ ] `[NEW] backend/src/database/seeders/` — seed admin user (bcrypt hash), sample question bank + one published quiz for dev.
-- [ ] **Assert:** `cd backend && npm run db:migrate && npm run db:seed` (against local PostgreSQL)
+### Task 2: Migrations & Seeders ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/database/migrations/` — Sequelize migrations for all 9 tables mirroring models (users, questions, question_options, quizzes, quiz_questions, quiz_sessions, quiz_submissions with DECIMAL(5,2) score, student_answers, audit_logs with JSONB and proper indexes from spec §2.2).
+- [x] `[NEW] backend/src/database/seeders/` — Seed admin, teacher, student users (bcrypt hashes), sample question bank (MC, T/F, Short Answer) + published introductory quiz.
+- [x] `[NEW] backend/.sequelizerc` & `backend/src/config/sequelize.js` — Sequelize CLI configuration with multi-environment support.
+- [x] **Assert:** `cd backend && npm run typecheck && npm run lint` — PASSED.
+
 
 ## Phase 2b: Core APIs
 

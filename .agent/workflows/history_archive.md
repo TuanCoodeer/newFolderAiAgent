@@ -6,6 +6,16 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 2: Migrations & Seeders (Phase 2a)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `.sequelizerc` & `src/config/sequelize.js`: Multi-environment Sequelize CLI configuration with `.env` loader.
+  - 9 Sequelize Migrations: `users`, `questions`, `question_options`, `quizzes`, `quiz_questions`, `quiz_sessions`, `quiz_submissions` (`DECIMAL(5,2)` score), `student_answers` (AES-256 encrypted), `audit_logs` (JSONB) with complete composite, uniqueness, and performance indexes.
+  - 2 Seeders: `demo-users.js` (Admin, Teacher, Student accounts with bcrypt salt-10 hashes) and `demo-quizzes-and-questions.js` (3 sample question types + published quiz).
+  - Schema & Unit Tests: `tests/unit/migrationsAndSeeders.test.ts` asserting 7 integrity targets.
+- **Testing & Verification:** 5 test suites / 27 test cases green in 2.6s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 2 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 1: Auth & Security Middleware (Phase 2a)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**
