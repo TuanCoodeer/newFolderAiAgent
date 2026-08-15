@@ -1050,9 +1050,11 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 
 ## Phase 2c: Frontend (post-backend)
 
-### Task 10: Frontend Scaffold & Auth Pages
-- [ ] `[NEW] frontend/` — Vite + React + TypeScript app (login, register with strength indicator, password reset, email verification).
-- [ ] **Assert:** `cd frontend && npm run build`
+### Task 10: Frontend Scaffold & Auth Pages ✅ DONE (2026-08-15)
+- [x] `[NEW] frontend/` — Vite + React 19 + TypeScript app with rich cyberpunk/glassmorphic design system (`index.css`), typed API client with automatic JWT token rotation (`api/client.ts`), and global `AuthContext`.
+- [x] `[NEW] frontend/src/pages/auth/` — LoginPage with demo user presets, RegisterPage with live `PasswordStrengthMeter`, ForgotPasswordPage with 10-minute dispatch messaging, ResetPasswordPage with token validation, and VerifyEmailPage.
+- [x] **Assert:** `cd frontend && npm run build` — PASSED (0 errors, production bundle compiled in 640ms).
+
 
 ### Task 11: Quiz UI & Admin Panel
 - [ ] `[NEW] frontend/src/` — dashboard (available quizzes by access_level), quiz runner with client timer (UX only; server enforces), results page, history page, profile, admin panel (question upload, quiz builder, student management, score adjust).
