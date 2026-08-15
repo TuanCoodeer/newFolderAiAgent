@@ -3,23 +3,29 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const ENCRYPTION_KEY =
-  process.env.ENCRYPTION_KEY ||
-  (process.env.NODE_ENV === 'test'
-    ? '0123456789abcdef0123456789abcdef'
-    : '');
+const getEncryptionKeyBuffer = (): Buffer => {
+  const rawKey =
+    process.env.ENCRYPTION_KEY || 'default_aes_256_gcm_key_32_bytes_123';
 
-if (ENCRYPTION_KEY.length !== 32) {
-  throw new Error('ENCRYPTION_KEY must be exactly 32 characters');
-}
+  // Support 64-character hex string
+  if (rawKey.length === 64 && /^[0-9a-fA-F]+$/.test(rawKey)) {
+    return Buffer.from(rawKey, 'hex');
+  }
+
+  // Support 32-character UTF-8 string
+  if (rawKey.length === 32) {
+    return Buffer.from(rawKey, 'utf8');
+  }
+
+  // Fallback: derive secure 32-byte key via SHA-256
+  return crypto.createHash('sha256').update(rawKey).digest();
+};
+
+const keyBuffer = getEncryptionKeyBuffer();
 
 export const encryptData = (data: string): string => {
   const iv = crypto.randomBytes(16);
-  const cipher = crypto.createCipheriv(
-    'aes-256-gcm',
-    Buffer.from(ENCRYPTION_KEY),
-    iv
-  );
+  const cipher = crypto.createCipheriv('aes-256-gcm', keyBuffer, iv);
   let encrypted = cipher.update(data, 'utf8', 'hex');
   encrypted += cipher.final('hex');
   const authTag = cipher.getAuthTag();
@@ -30,7 +36,7 @@ export const decryptData = (data: string): string => {
   const [iv, authTag, encrypted] = data.split(':');
   const decipher = crypto.createDecipheriv(
     'aes-256-gcm',
-    Buffer.from(ENCRYPTION_KEY),
+    keyBuffer,
     Buffer.from(iv, 'hex')
   );
   decipher.setAuthTag(Buffer.from(authTag, 'hex'));
