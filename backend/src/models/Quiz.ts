@@ -42,8 +42,11 @@ Quiz.init(
       validate: { min: 0, max: 100 },
     },
     accessLevel: {
-      type: DataTypes.ENUM('PUBLIC', 'CLASS_RESTRICTED', 'PRIVATE'),
+      type: DataTypes.STRING(50),
       defaultValue: 'PRIVATE',
+      validate: {
+        isIn: [['PUBLIC', 'CLASS_RESTRICTED', 'PRIVATE']],
+      },
     },
     createdById: {
       type: DataTypes.UUID,

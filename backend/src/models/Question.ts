@@ -26,20 +26,22 @@ Question.init(
       allowNull: false,
     },
     questionType: {
-      type: DataTypes.ENUM(
-        'multiple_choice',
-        'short_answer',
-        'true_false'
-      ),
+      type: DataTypes.STRING(50),
       defaultValue: 'multiple_choice',
+      validate: {
+        isIn: [['multiple_choice', 'short_answer', 'true_false']],
+      },
     },
     category: {
       type: DataTypes.STRING(100),
       allowNull: false,
     },
     difficulty: {
-      type: DataTypes.ENUM('easy', 'medium', 'hard'),
+      type: DataTypes.STRING(50),
       defaultValue: 'medium',
+      validate: {
+        isIn: [['easy', 'medium', 'hard']],
+      },
     },
     explanation: {
       type: DataTypes.TEXT,

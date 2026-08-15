@@ -47,8 +47,11 @@ User.init(
       allowNull: false,
     },
     role: {
-      type: DataTypes.ENUM('student', 'admin', 'teacher'),
+      type: DataTypes.STRING(50),
       defaultValue: 'student',
+      validate: {
+        isIn: [['student', 'admin', 'teacher']],
+      },
     },
     emailVerified: {
       type: DataTypes.BOOLEAN,

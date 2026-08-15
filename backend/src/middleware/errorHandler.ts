@@ -41,7 +41,7 @@ export const errorHandler = (
 
   res.status(status).json({
     error_code: code,
-    message,
-    ...(process.env.NODE_ENV === 'development' && { details: err.details }),
+    message: err.message || message,
+    details: err.details,
   });
 };
