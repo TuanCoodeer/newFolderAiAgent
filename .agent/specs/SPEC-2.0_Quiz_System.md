@@ -1034,11 +1034,13 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- student` — PASSED (110/110 total suite green).
 
 
-### Task 8: Admin Endpoints
-- [ ] `[NEW] backend/src/services/admin.service.ts` — create student (temporary password), soft/hard delete (90-day retention, hard delete requires reason + audit), adjust-score (audit-logged, reason required).
-- [ ] `[NEW] backend/src/controllers/admin.controller.ts` — handlers.
-- [ ] `[NEW] backend/src/routes/admin.routes.ts` — POST/DELETE `/admin/students`, PUT `/admin/submissions/:id/adjust-score`.
-- [ ] **Assert:** `cd backend && npm test -- admin` (audit trail for delete + score adjust)
+### Task 8: Admin Endpoints ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/services/admin.service.ts` — create student (temporary password), soft/hard delete (90-day retention, hard delete requires reason + audit), adjust-score (audit-logged, reason required).
+- [x] `[NEW] backend/src/controllers/admin.controller.ts` — handlers.
+- [x] `[NEW] backend/src/routes/admin.routes.ts` — POST/DELETE `/admin/students`, PUT `/admin/submissions/:id/adjust-score`, GET `/admin/audit-logs`.
+- [x] `[NEW] backend/tests/unit/admin.test.ts` — 10 unit test assertions covering student provisioning, soft/hard deletion with reason enforcement, score adjustment with audit trails, and admin role authorization.
+- [x] **Assert:** `cd backend && npm test -- admin` — PASSED (120/120 total suite green).
+
 
 ### Task 9: Wire Routes into App
 - [ ] Edit `backend/src/index.ts` — mount all route modules, mount audit logger + rate limiters, add CSP header via helmet config.

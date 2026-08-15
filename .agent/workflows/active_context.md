@@ -1,10 +1,10 @@
 ---
-status: TASK_7_DONE_READY_TASK_8
+status: TASK_8_DONE_READY_TASK_9
 active_phase: "Phase 2: Core Quiz & Assessment Engine"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 8: Admin Endpoints (Phase 2b)"
+active_task: "Task 9: Wire Routes into App (Phase 2b)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 7 DONE — History & Student Profile, 110/110 tests green
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 8 DONE — Admin Endpoints & Governance, 120/120 tests green
 
 ---
 
@@ -44,6 +44,17 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 8 DONE (/build)
+- **Status:** Task 8 "Admin Endpoints" completed.
+- **Delivered:**
+  - `src/services/admin.service.ts`: Student provisioning with temporary passwords, soft deletion (`isActive = false` with 90-day retention), hard permanent purge with mandatory justification reason, score adjustment with passing state recalculation, and audit log inspection.
+  - `src/controllers/admin.controller.ts`: Express controllers for admin student management, deletion, score adjustment, and audit log queries.
+  - `src/routes/admin.routes.ts`: Secured with `authenticate` and `requireRole('admin')`.
+  - `tests/unit/admin.test.ts`: 10 unit test assertions covering student provisioning, soft/hard deletion with reason enforcement, score adjustment with audit trails, and admin role authorization.
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__ tests/unit` 120/120 PASS (4.4s).
+- **Spec-Reflector sync:** SPEC-2.0 Task 8 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 9: Wire Routes into App (Phase 2b).
 
 ### Session 2026-08-15 — Task 7 DONE (/build)
 - **Status:** Task 7 "History & Student Profile" completed.

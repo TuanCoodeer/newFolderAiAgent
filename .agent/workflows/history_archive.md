@@ -6,6 +6,16 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 8: Admin Endpoints (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/services/admin.service.ts`: Student provisioning with temporary passwords, soft deletion (`isActive = false` with 90-day retention), hard permanent purge with mandatory justification reason, score adjustment with passing state recalculation, and audit log inspection.
+  - `src/controllers/admin.controller.ts`: Express controllers for admin student management, deletion, score adjustment, and audit log queries.
+  - `src/routes/admin.routes.ts`: Secured with `authenticate` and `requireRole('admin')`.
+  - `tests/unit/admin.test.ts`: 10 unit test assertions covering student provisioning, soft/hard deletion with reason enforcement, score adjustment with audit trails, and admin role authorization.
+- **Testing & Verification:** 11 test suites / 120 test cases green in 4.1s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 8 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 7: History & Student Profile (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**
