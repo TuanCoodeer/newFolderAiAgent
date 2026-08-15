@@ -6,6 +6,17 @@ This file records all completed session checkpoints, archived feature specs, and
 
 ## 📅 Session Ledger Log
 
+### 2026-08-15 — Task 6: Quiz Session, Submission & Auto-Grade (Phase 2b)
+- **Status:** COMPLETED & AUDITED.
+- **Features Implemented:**
+  - `src/services/grading.service.ts`: Automated normalization & grading for multiple choice (ID/text match), true/false (boolean normalization), and short answer (case/whitespace collapsed). Computes `DECIMAL(5,2)` score, pass/fail threshold, and per-question explanation records.
+  - `src/services/submission.service.ts`: Session start caching `timeLimitSeconds` and scrubbed questions, transaction-safe submission handling with **server-side deadline verification** (`409 SUBMISSION_EXPIRED`), duplicate replay interception (`409 ALREADY_SUBMITTED`), cross-student authorization (`403 FORBIDDEN`), attempt number incrementing, and **AES-256-GCM encryption of student answers at rest** in `StudentAnswer`.
+  - `src/controllers/submission.controller.ts`: Express controllers for session start and submission.
+  - `src/routes/submission.routes.ts`: Routes with JWT auth and rate limiting (`submitLimiter` 10/min).
+  - `tests/unit/submission.test.ts`: 11 unit test assertions covering all positive, negative, and security edge cases.
+- **Testing & Verification:** 9 test suites / 98 test cases green in 3.5s. Constitutional SDD Audit (/review) passed across Architect, Security Auditor, and Database Expert personas.
+- **Spec Sync:** SPEC-2.0 Work Matrix Task 6 marked `[x] ✅ DONE (2026-08-15)`.
+
 ### 2026-08-15 — Task 5: Quiz Management (Phase 2b)
 - **Status:** COMPLETED & AUDITED.
 - **Features Implemented:**

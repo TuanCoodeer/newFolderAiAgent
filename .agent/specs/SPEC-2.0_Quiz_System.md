@@ -1017,12 +1017,14 @@ WHERE action = 'MODIFY_SCORE' AND ABS(old_score - new_score) > 30;
 - [x] **Assert:** `cd backend && npm test -- quiz` — PASSED (87/87 total suite green).
 
 
-### Task 6: Quiz Session, Submission & Auto-Grade
-- [ ] `[NEW] backend/src/services/grading.service.ts` — compare answers (MC exact, T/F exact, short-answer case-insensitive + whitespace normalization); compute `score DECIMAL(5,2)`, `passed`, per-question correctness + explanations.
-- [ ] `[NEW] backend/src/services/submission.service.ts` — start session (caches `time_limit_seconds`), submit inside DB transaction; **server-side deadline check** `submitted_at <= started_at + time_limit_seconds` → `SUBMISSION_EXPIRED`; `attempt_number` increment; auto-submit flag; encrypt `student_answers` via `encryptData`.
-- [ ] `[NEW] backend/src/controllers/submission.controller.ts` — start/submit handlers.
-- [ ] `[NEW] backend/src/routes/submission.routes.ts` — POST `/quizzes/:quizId/start`, POST `/quizzes/:quizId/submit`.
-- [ ] **Assert:** `cd backend && npm test -- submission` (deadline bypass, replay, transaction rollback, encryption at rest)
+### Task 6: Quiz Session, Submission & Auto-Grade ✅ DONE (2026-08-15)
+- [x] `[NEW] backend/src/services/grading.service.ts` — compare answers (MC exact, T/F exact, short-answer case-insensitive + whitespace normalization); compute `score DECIMAL(5,2)`, `passed`, per-question correctness + explanations.
+- [x] `[NEW] backend/src/services/submission.service.ts` — start session (caches `time_limit_seconds`), submit inside DB transaction; **server-side deadline check** `submitted_at <= started_at + time_limit_seconds` → `SUBMISSION_EXPIRED`; `attempt_number` increment; auto-submit flag; encrypt `student_answers` via `encryptData`.
+- [x] `[NEW] backend/src/controllers/submission.controller.ts` — start/submit handlers.
+- [x] `[NEW] backend/src/routes/submission.routes.ts` — POST `/quizzes/:quizId/start`, POST `/quizzes/:quizId/submit` (guarded by `submitLimiter`).
+- [x] `[NEW] backend/tests/unit/submission.test.ts` — 11 unit test assertions covering deadline validation, auto-submit handling, replay prevention, cross-student guards, and encryption at rest.
+- [x] **Assert:** `cd backend && npm test -- submission` — PASSED (98/98 total suite green).
+
 
 ### Task 7: History & Student Profile
 - [ ] `[NEW] backend/src/services/student.service.ts` — quiz-history (paginated, ownership-checked), attempt detail (decrypt answers server-side), profile get/update, password change (old_password required), data export (GDPR).

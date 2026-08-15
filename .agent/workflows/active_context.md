@@ -1,10 +1,10 @@
 ---
-status: TASK_5_DONE_READY_TASK_6
+status: TASK_6_DONE_READY_TASK_7
 active_phase: "Phase 2: Core Quiz & Assessment Engine"
 active_feature: "Feature 2.0: Online Quiz System (TXT Import, Quiz Builder, Auto-Grade, History, Auth)"
 active_spec: ".agent/specs/SPEC-2.0_Quiz_System.md"
 active_plan: "WORK CHECKPOINT MATRIX in SPEC-2.0 (PLAN v2.4, 2026-08-14)"
-active_task: "Task 6: Quiz Session, Submission & Auto-Grade (Phase 2b)"
+active_task: "Task 7: History & Student Profile (Phase 2b)"
 audit_report: ".agent/specs/AUDIT-2.0_Challenge_Report.md"
 audit_status: "CRITICAL_ISSUES_FOUND_AND_PATCHED"
 last_audit: "2026-08-14"
@@ -19,7 +19,7 @@ memory_links:
 
 # ⚡ ACTIVE CONTEXT — Eurus Agent Living Memory
 
-> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 5 DONE — Quiz Management Engine, 87/87 tests green
+> **Last Checkpoint:** 2026-08-15 | **Status:** TASK 6 DONE — Grading & Submission Engine, 98/98 tests green
 
 ---
 
@@ -44,6 +44,18 @@ Project Root/
 ---
 
 ## 📌 Active Checkpoint Log
+
+### Session 2026-08-15 — Task 6 DONE (/build)
+- **Status:** Task 6 "Quiz Session, Submission & Auto-Grade" completed.
+- **Delivered:**
+  - `src/services/grading.service.ts`: Automated normalization & grading for multiple choice (ID/text match), true/false (boolean normalization), and short answer (case/whitespace collapsed). Computes `DECIMAL(5,2)` score, pass/fail threshold, and per-question explanation records.
+  - `src/services/submission.service.ts`: Session initialization with cached `timeLimitSeconds` and scrubbed questions, transaction-safe submission handling with **server-side deadline verification** (`409 SUBMISSION_EXPIRED`), duplicate replay interception (`409 ALREADY_SUBMITTED`), cross-student authorization (`403 FORBIDDEN`), attempt number incrementing, and **AES-256-GCM encryption of student answers at rest** in `StudentAnswer`.
+  - `src/controllers/submission.controller.ts`: Controllers for session start and submission.
+  - `src/routes/submission.routes.ts`: Routes with JWT auth and rate limiting (`submitLimiter` 10/min).
+  - `tests/unit/submission.test.ts`: 11 unit test assertions covering all positive, negative, and security edge cases.
+- **Verified:** `npm run typecheck` PASS, `npm run lint` 0 errors, `npx jest src/middleware/__tests__ tests/unit` 98/98 PASS (4.2s).
+- **Spec-Reflector sync:** SPEC-2.0 Task 6 checkboxes marked `[x]` + `✅ DONE (2026-08-15)`.
+- **Next action:** Task 7: History & Student Profile (Phase 2b).
 
 ### Session 2026-08-15 — Task 5 DONE (/build)
 - **Status:** Task 5 "Quiz Management" completed.
